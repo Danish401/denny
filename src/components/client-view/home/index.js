@@ -1,3 +1,4 @@
+
 "use client";
 import { motion, useMotionValue, useSpring, useTransform, AnimatePresence } from "framer-motion";
 import AnimationWrapper from "../animation-wrapper";
@@ -27,7 +28,7 @@ import {
 } from "react-icons/si";
 import { TbBrandReactNative } from "react-icons/tb";
 import Image from "next/image";
-import aiImage from "../../../assets/ai-image.png";
+import aiImage from "../../../assets/danish.jpg";
 
 function variants() {
   return {
