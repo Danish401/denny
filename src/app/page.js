@@ -25,6 +25,8 @@ async function getSection(Model) {
     // Convert Mongoose/ObjectId/Date values to plain serializable objects.
     return JSON.parse(JSON.stringify(data));
   } catch (error) {
+    // Log the real reason (visible in Vercel → Deployment → Runtime Logs).
+    console.error("getSection DB error:", error?.message || error);
     // Components have their own fallback data if this returns null.
     return null;
   }
