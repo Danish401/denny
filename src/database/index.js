@@ -1,4 +1,14 @@
 import mongoose from "mongoose";
+import dns from "dns";
+
+// Force a reliable public DNS resolver for the Atlas SRV lookup.
+// Some local/ISP DNS servers refuse SRV queries (querySrv ECONNREFUSED),
+// which breaks `mongodb+srv://`. Using Google/Cloudflare DNS avoids that.
+try {
+  dns.setServers(["8.8.8.8", "1.1.1.1"]);
+} catch (e) {
+  console.warn("Could not override DNS servers:", e?.message);
+}
 
 // MongoDB URI - Next.js automatically loads .env files
 const MONGODB_URI = process.env.MONGODB_URI;

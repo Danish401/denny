@@ -34,6 +34,11 @@ import {
   FaFigma,
   FaBook,
   FaUsersCog,
+  FaGithub,
+  FaPlug,
+  FaNetworkWired,
+  FaSitemap,
+  FaBoxes,
 } from "react-icons/fa";
 import { SiZoho } from "react-icons/si";
 import {
@@ -50,8 +55,13 @@ import {
   SiPrisma,
   SiFramer,
   SiCplusplus,
+  SiGithub,
+  SiMysql,
+  SiPostman,
+  SiZapier,
+  SiSwagger,
 } from "react-icons/si";
-import { TbBinaryTree } from "react-icons/tb";
+import { TbBinaryTree, TbApi, TbWebhook, TbPlugConnected } from "react-icons/tb";
 
 function variants() {
   return {
@@ -194,11 +204,38 @@ const skillIconsMap = {
   "figma": { icon: FaFigma, color: "#F24E1E" },
   "database": { icon: FaDatabase, color: "#7C3AED" },
   "sql": { icon: FaDatabase, color: "#336791" },
-  "zoho": { icon: SiZoho, color: "#C8202B" },
-  "zoho creator": { icon: SiZoho, color: "#C8202B" },
-  "zoho crm": { icon: SiZoho, color: "#C8202B" },
-  "zoho books": { icon: SiZoho, color: "#1A73E8" },
+  "zoho": { icon: SiZoho, color: "#E42527" },
+  "zoho creator": { icon: SiZoho, color: "#E42527" },
+  "zoho crm": { icon: SiZoho, color: "#F0483E" },
+  "zoho books": { icon: SiZoho, color: "#2D9CDB" },
+  "zoho inventory": { icon: SiZoho, color: "#37A000" },
+  "zoho people": { icon: SiZoho, color: "#F7A700" },
+  "zoho widgets": { icon: SiZoho, color: "#8E44AD" },
+  "zoho analytics": { icon: SiZoho, color: "#0F9D58" },
+  "zoho desk": { icon: SiZoho, color: "#00A4EF" },
+  "deluge": { icon: SiZoho, color: "#E42527" },
+  "deluge scripting": { icon: SiZoho, color: "#E42527" },
+  "inventory": { icon: FaBoxes, color: "#37A000" },
   "crm": { icon: FaUsersCog, color: "#7C3AED" },
+  "github": { icon: SiGithub, color: "#8B5CF6" },
+  "git & github": { icon: SiGithub, color: "#8B5CF6" },
+  "git and github": { icon: SiGithub, color: "#8B5CF6" },
+  "mysql": { icon: SiMysql, color: "#4479A1" },
+  "rest apis": { icon: TbApi, color: "#009688" },
+  "rest api": { icon: TbApi, color: "#009688" },
+  "restapi": { icon: TbApi, color: "#009688" },
+  "api": { icon: TbApi, color: "#009688" },
+  "apis": { icon: TbApi, color: "#009688" },
+  "api integrations": { icon: TbPlugConnected, color: "#FF6B35" },
+  "api integration": { icon: TbPlugConnected, color: "#FF6B35" },
+  "integrations": { icon: FaPlug, color: "#FF6B35" },
+  "webhooks": { icon: TbWebhook, color: "#635BFF" },
+  "webhook": { icon: TbWebhook, color: "#635BFF" },
+  "postman": { icon: SiPostman, color: "#FF6C37" },
+  "zapier": { icon: SiZapier, color: "#FF4A00" },
+  "swagger": { icon: SiSwagger, color: "#85EA2D" },
+  "microservices": { icon: FaSitemap, color: "#6366F1" },
+  "networking": { icon: FaNetworkWired, color: "#0EA5E9" },
   "book": { icon: FaBook, color: "#8B4513" },
   "books": { icon: FaBook, color: "#8B4513" },
   "c++": { icon: SiCplusplus, color: "#00599C" },
@@ -673,9 +710,22 @@ export default function ClientAboutView({ data }) {
 
               {/* Skills with 3D badges */}
               <div>
-                <h3 className="text-lg sm:text-xl font-semibold text-[var(--text-primary)] mb-3 sm:mb-4">
-                  My Skills
-                </h3>
+                <div className="flex items-center justify-between mb-3 sm:mb-4">
+                  <h3 className="text-lg sm:text-xl font-semibold text-[var(--text-primary)] flex items-center gap-2">
+                    <span className="gradient-text">My Skills</span>
+                    <motion.span
+                      className="text-xs font-bold px-2.5 py-1 rounded-full text-white"
+                      style={{ background: "linear-gradient(135deg, var(--primary), var(--secondary))" }}
+                      initial={{ scale: 0 }}
+                      whileInView={{ scale: 1 }}
+                      viewport={{ once: true }}
+                      transition={{ type: "spring", stiffness: 200, delay: 0.2 }}
+                    >
+                      {skills.length}+
+                    </motion.span>
+                  </h3>
+                  <div className="h-px flex-1 ml-4 bg-gradient-to-r from-[var(--primary)]/40 to-transparent" />
+                </div>
                 <div className="flex flex-wrap gap-2 sm:gap-3">
                   {skills.map((skill, index) => (
                     <SkillItem key={index} skill={skill} index={index} />

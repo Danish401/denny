@@ -18,7 +18,8 @@ async function sendEmailNotification(contactData) {
 
   const mailOptions = {
     from: process.env.EMAIL_USER,
-    to: "alid1338@gmail.com", // Your email where you want to receive messages
+    to: process.env.CONTACT_RECEIVER || "alid13381@gmail.com", // Your email where you want to receive messages
+    replyTo: email, // so you can reply straight to the sender
     subject: `🚀 New Portfolio Contact from ${name}`,
     html: `
       <!DOCTYPE html>
@@ -185,6 +186,7 @@ export async function POST(req) {
     return NextResponse.json({
       success: false,
       message: "Something went wrong. Please try again.",
+      debug: e?.message || String(e), // TEMP: remove after debugging
     });
   }
 }
