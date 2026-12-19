@@ -1,109 +1,41 @@
-// import ClientAboutView from "@/components/client-view/about";
-// import ClientContactView from "@/components/client-view/contact";
-// import ClientExperienceAndEducationView from "@/components/client-view/experience";
-// import ClientHomeView from "@/components/client-view/home";
-// import ClientProjectView from "@/components/client-view/project";
-
-// async function extractAllDatas(currentSection) {
-//   try {
-//     const res = await fetch(
-//       `${process.env.NEXT_PUBLIC_API_URL}/${currentSection}/get`,
-//       {
-//         method: "GET",
-//         cache: "no-store",
-//       }
-//     );
-
-//     // Check if the response is not OK
-//     if (!res.ok) {
-//       const errorText = await res.text(); // get the response text
-//       console.error(`Error fetching ${currentSection}:`, errorText); // log the error text
-//       throw new Error(`Failed to fetch ${currentSection}: ${res.status}`);
-//     }
-
-//     const data = await res.json();
-//     return data && data.data;
-//   } catch (error) {
-//     console.error("Failed to fetch data:", error);
-//     return null;
-//   }
-// }
-
-// export default async function Home() {
-//   const homeSectionData = await extractAllDatas("home");
-//   const aboutSectionData = await extractAllDatas("about");
-//   const experienceSectionData = await extractAllDatas("experience");
-//   const educationSectionData = await extractAllDatas("education");
-//   const projectSectionData = await extractAllDatas("project");
-
-//   return (
-//     <div>
-//       <ClientHomeView data={homeSectionData} />
-//       <ClientAboutView
-//         data={
-//           aboutSectionData && aboutSectionData.length ? aboutSectionData[0] : []
-//         }
-//       />
-//       <ClientExperienceAndEducationView
-//         educationData={educationSectionData}
-//         experienceData={experienceSectionData}
-//       />
-//       <ClientProjectView data={projectSectionData} />
-//       <ClientContactView />
-//     </div>
-//   );
-// }
-
 import ClientAboutView from "@/components/client-view/about";
 import ClientContactView from "@/components/client-view/contact";
 import ClientExperienceAndEducationView from "@/components/client-view/experience";
 import ClientHomeView from "@/components/client-view/home";
 import ClientProjectView from "@/components/client-view/project";
 
-// Get base URL with fallback
-const getBaseUrl = () => {
-  if (process.env.NEXT_PUBLIC_API_URL) {
-    return process.env.NEXT_PUBLIC_API_URL;
-  }
-  // Fallback for development
-  if (process.env.VERCEL_URL) {
-    return `https://${process.env.VERCEL_URL}/api`;
-  }
-  return "http://localhost:3000/api";
-};
+import connectToDB from "@/database";
+import HomeModel from "@/models/Home";
+import AboutModel from "@/models/About";
+import ExperienceModel from "@/models/Experience";
+import EducationModel from "@/models/Education";
+import ProjectModel from "@/models/Project";
 
-async function extractAllDatas(currentSection) {
-  const baseUrl = getBaseUrl();
-  
+// Always render fresh on every request (never cache / never statically build).
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+
+// Query MongoDB directly from the server component.
+// (Fetching our own /api route over HTTP was pointing at the OLD project URL
+//  and was being cached, which is why the live site showed stale data.)
+async function getSection(Model) {
   try {
-    const res = await fetch(
-      `${baseUrl}/${currentSection}/get`,
-      {
-        method: "GET",
-        cache: "no-store",
-      }
-    );
-
-    // Check if the response is not OK
-    if (!res.ok) {
-      // Don't log full error in production, just return null
-      return null;
-    }
-
-    const data = await res.json();
-    return data && data.data;
+    await connectToDB();
+    const data = await Model.find({}).lean();
+    // Convert Mongoose/ObjectId/Date values to plain serializable objects.
+    return JSON.parse(JSON.stringify(data));
   } catch (error) {
-    // Silently fail and return null - components have fallback data
+    // Components have their own fallback data if this returns null.
     return null;
   }
 }
 
-export default async function Home() {
-  const homeSectionData = await extractAllDatas("home");
-  const aboutSectionData = await extractAllDatas("about");
-  const experienceSectionData = await extractAllDatas("experience");
-  const educationSectionData = await extractAllDatas("education");
-  const projectSectionData = await extractAllDatas("project");
+export default async function HomePage() {
+  const homeSectionData = await getSection(HomeModel);
+  const aboutSectionData = await getSection(AboutModel);
+  const experienceSectionData = await getSection(ExperienceModel);
+  const educationSectionData = await getSection(EducationModel);
+  const projectSectionData = await getSection(ProjectModel);
 
   return (
     <div>
